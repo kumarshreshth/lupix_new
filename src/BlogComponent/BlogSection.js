@@ -1,19 +1,50 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function BlogSection() {
   const blog = Array(6).fill("");
   const [cursor, setCursor] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const referenceArray = useRef([]);
 
-  useEffect((e) => {
-    const mouseCursor = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-    };
+  useEffect(
+    (e) => {
+      const mouseCursor = (e) => {
+        setPosition({ x: e.clientX, y: e.clientY });
+        check(e.clientX, e.clientY);
+      };
 
-    window.addEventListener("mousemove", mouseCursor);
+      const handleScroll = () => {
+        check(position.x, position.y);
+      };
 
-    return () => window.removeEventListener("mousemove", mouseCursor);
-  }, []);
+      const check = (x, y) => {
+        let boolCheck = null;
+        referenceArray.current.forEach((element, index) => {
+          if (!element) return;
+
+          const reference = element.getBoundingClientRect();
+          if (
+            x >= reference.left &&
+            x <= reference.right &&
+            y >= reference.top &&
+            y <= reference.bottom
+          ) {
+            boolCheck = index + 1;
+          }
+        });
+        setCursor(boolCheck);
+      };
+
+      window.addEventListener("mousemove", mouseCursor);
+      window.addEventListener("scroll", handleScroll);
+
+      return () => {
+        window.removeEventListener("mousemove", mouseCursor);
+        window.removeEventListener("scroll", handleScroll);
+      };
+    },
+    [position]
+  );
   return (
     <div className="flex flex-col justify-center items-center w-full space-y-10">
       <div className="text-5xl text-white font-unbounded">
@@ -23,11 +54,16 @@ function BlogSection() {
         {blog.map((element, index) => (
           <div
             key={index}
-            className="h-[400px] outline outline-1 outline-white/10 rounded-2xl group relative cursor-none"
-            onMouseEnter={() => setCursor(true)}
-            onMouseLeave={() => setCursor(false)}
+            ref={(el) => (referenceArray.current[index] = el)}
+            className={`h-[400px] outline outline-1 outline-white/10 rounded-2xl relative ${
+              cursor ? "cursor-none" : ""
+            }`}
           >
-            <div className="absolute inset-0 w-full group-hover:bg-gray-300 rounded-2xl pointer-events-none">
+            <div
+              className={`absolute inset-0 w-full rounded-2xl pointer-events-none ${
+                cursor === index + 1 ? "bg-gray-300" : ""
+              }`}
+            >
               {cursor && (
                 <div
                   className="fixed z-10"

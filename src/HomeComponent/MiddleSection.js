@@ -1,22 +1,44 @@
 import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function MiddleSection() {
   const text = Array(5).fill("Best Marketing Agency");
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [cursor, setCursor] = useState(false);
+  const ref = useRef(null);
   const [showVideo, setShowVideo] = useState(false);
 
   useEffect(() => {
     const mouseCursor = (e) => {
       setPosition({ x: e.clientX, y: e.clientY });
+      check(e.clientX, e.clientY);
+    };
+
+    const handleScroll = () => {
+      check(position.x, position.y);
+    };
+
+    const check = (x, y) => {
+      if (!ref.current) return;
+
+      const reference = ref.current?.getBoundingClientRect();
+      const boolCheck =
+        x >= reference.left &&
+        x <= reference.right &&
+        y >= reference.top &&
+        y <= reference.bottom;
+      setCursor(boolCheck);
     };
 
     window.addEventListener("mousemove", mouseCursor);
+    window.addEventListener("scroll", handleScroll);
 
-    return () => window.removeEventListener("mousemove", mouseCursor);
-  }, []);
+    return () => {
+      window.removeEventListener("mousemove", mouseCursor);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [position]);
 
   useEffect(() => {
     if (showVideo) {
@@ -33,11 +55,11 @@ function MiddleSection() {
   }, [showVideo]);
 
   return (
-    <div className="relative">
+    <div className="relative" ref={ref}>
       <div
-        className="bg-gradient-to-b from-black to-orange-400 h-[800px] border-b-2 border-orange-500 w-full mt-40 relative overflow-hidden cursor-none"
-        onMouseEnter={() => setCursor(true)}
-        onMouseLeave={() => setCursor(false)}
+        className={`bg-gradient-to-b from-black to-orange-400 h-[800px] border-b-2 border-orange-500 w-full mt-40 relative overflow-hidden ${
+          cursor ? "cursor-none" : ""
+        }`}
         onClick={() => {
           setShowVideo(true);
         }}

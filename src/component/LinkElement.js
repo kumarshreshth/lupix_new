@@ -6,9 +6,8 @@ function LinkElement(props) {
     <div className="px-4">
       <div className="flex bg-black text-white text-xs font-unbounded font-semibold space-x-4 rounded-full px-4 py-4 outline outline-1 outline-gray-600">
         {props.links.map((element, index) => (
-          <Link to={element.path}>
+          <Link to={element.path} key={index}>
             <div
-              key={index}
               className={`relative flex px-3 py-2 rounded-full cursor-pointer group ${
                 location.pathname === element.path
                   ? "text-orange-500 bg-gray-300/20 w-full h-full"
