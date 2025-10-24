@@ -76,7 +76,7 @@ function ServiceSection() {
             </div>
 
             <div className="flex justify-center items-center w-full">
-              <div className="w-11/12 overflow-hidden outline outline-1 outline-white/40 rounded-xl">
+              <div className="w-full overflow-hidden outline outline-1 outline-white/40 rounded-xl">
                 <div className="w-[fit-content] h-[fit-content]">
                   <div className="flex flex-row space-x-1 animate-marquee_brand">
                     <div className="flex space-x-1 items-center">

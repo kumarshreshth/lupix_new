@@ -19,13 +19,6 @@ module.exports = {
           from: { transform: "rotate(0deg)" },
           to: { transform: "rotate(360deg)" },
         },
-        bounce: {
-          "0%": { opacity: "1", transform: "translateY(0px)" },
-          "25%": { opacity: "1", transform: "translateY(20px)" },
-          "50%": { opacity: "1", transform: "translateY(0px)" },
-          "75%": { opacity: "1", transform: "translateY(-20px)" },
-          "100%": { opacity: "1", transform: "translateY(0px)" },
-        },
         upwards: {
           "0%": { transform: "translateY(0%)" },
           "100%": { transform: "translateY(calc(-50% - 1rem))" },
