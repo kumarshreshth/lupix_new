@@ -69,7 +69,7 @@ function Footer() {
 
   return (
     <div className="mt-40 px-20">
-      <div className="grid grid-cols-2 gap-8">
+      <div className="grid grid-cols-2 items-center gap-8">
         <div className="flex flex-col -space-y-4 text-9xl font-unbounded">
           <div className="text-white">Let's</div>
           <div className="text-orange-500">Talk!</div>

@@ -57,7 +57,7 @@ function QuerySection() {
           {QNA.map((element, index) => (
             <div
               key={index}
-              className="flex flex-col space-y-8 bg-white/10 px-6 py-4 rounded-3xl cursor-pointer hover:bg-white/20 transition-colors duration-1000"
+              className="flex flex-col space-y-4 bg-white/10 px-6 py-4 rounded-3xl cursor-pointer hover:bg-white/20 transition-colors duration-1000"
               onClick={() => {
                 if (!indexes.includes(index)) {
                   setIndexes([...indexes, index]);
@@ -75,7 +75,7 @@ function QuerySection() {
               </div>
 
               <div
-                className={`px-10 py-4 text-gray-400 ${
+                className={`text-gray-400 ${
                   indexes.includes(index) ? "" : "hidden"
                 }`}
               >
